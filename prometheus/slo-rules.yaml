@@ -1,0 +1,8 @@
+groups:
+- name: api-availability-slo
+  rules:
+  - record: api:request_success_ratio
+    expr: |
+      sum(rate(http_server_requests_total{status!~"5.."}[5m]))
+      /
+      sum(rate(http_server_requests_total[5m]))

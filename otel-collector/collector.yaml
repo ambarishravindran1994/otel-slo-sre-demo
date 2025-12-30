@@ -1,0 +1,20 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+
+processors:
+  batch:
+  memory_limiter:
+    limit_mib: 400
+
+exporters:
+  prometheus:
+    endpoint: "0.0.0.0:9464"
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [prometheus]

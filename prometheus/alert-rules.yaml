@@ -1,0 +1,12 @@
+groups:
+- name: slo-burn-alerts
+  rules:
+  - alert: ApiHighErrorBudgetBurn
+    expr: |
+      (1 - api:request_success_ratio) > 0.001
+    for: 5m
+    labels:
+      severity: critical
+    annotations:
+      summary: "API error budget burn detected"
+      description: "Error rate exceeds SLO budget"
