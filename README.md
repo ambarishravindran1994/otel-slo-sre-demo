@@ -61,6 +61,6 @@ Demonstrate SLO-driven reliability using OpenTelemetry in a cloud-native environ
      ▼
 ┌──────────────────────────┐
 │ Blameless Postmortems    │
-│  (Markdown Reports)     │
+│  (Markdown Reports)      │
 └──────────────────────────┘
 ```
